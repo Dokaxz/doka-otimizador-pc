@@ -421,3 +421,5 @@ Não deu para salvar as preferências ⇒ Couldn't save preferences
 A pasta TEMP aponta para {0}, que não parece ser de temporários: ela não será limpa. ⇒ The TEMP folder points to {0}, which doesn't look like a temp folder: it won't be cleaned.
 Não deu para religar o serviço {0}; ele volta sozinho quando o Windows precisar. ⇒ Couldn't restart the {0} service; Windows starts it again when needed.
 não deu para esvaziar (código 0x{0:X8}) ⇒ couldn't empty it (code 0x{0:X8})
+Continuar sem ponto de restauração? ⇒ Continue without a restore point?
+Não foi possível criar o ponto de restauração (o motivo está na atividade). Se continuar, as mudanças são feitas sem essa cópia de segurança. ⇒ The restore point couldn't be created (the reason is in the activity log). If you continue, the changes are made without this backup.
