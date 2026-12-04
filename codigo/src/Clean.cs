@@ -190,8 +190,9 @@ public static class Clean
             Doka.Status(Doka.T(dry ? "Analisando" : "Limpando") + ": " + Doka.T(g.Name));
             if (g.RecycleBin)
             {
-                if (!dry) SHEmptyRecycleBin(IntPtr.Zero, null, 0x7);      // sem confirmacao, sem barra de progresso, sem som
-                Doka.Log("  " + Doka.T(g.Name) + ": " + Doka.T(dry ? "será esvaziada" : "feito"));
+                int hr = dry ? 0 : SHEmptyRecycleBin(IntPtr.Zero, null, 0x7);      // sem confirmacao, sem barra de progresso, sem som
+                bool failed = hr < 0 && hr != unchecked((int)0x8000FFFF);          // E_UNEXPECTED = a Lixeira ja estava vazia
+                Doka.Log("  " + Doka.T(g.Name) + ": " + (failed ? Doka.F("não deu para esvaziar (código 0x{0:X8})", hr) : Doka.T(dry ? "será esvaziada" : "feito")));
                 continue;
             }
             var st = new CleanStats();
@@ -201,7 +202,7 @@ public static class Clean
                     try
                     {
                         var sc = new ServiceController(svc);
-                        if (sc.Status == ServiceControllerStatus.Running) { sc.Stop(); sc.WaitForStatus(ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(20)); stopped.Add(sc); }
+                        if (sc.Status == ServiceControllerStatus.Running) { sc.Stop(); stopped.Add(sc); sc.WaitForStatus(ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(20)); }      // entra na lista antes de esperar: se demorar, ainda e religado no fim
                     }
                     catch { }
             foreach (string p in g.Paths)
@@ -210,7 +211,7 @@ public static class Clean
                 if (Directory.Exists(p)) ClearDir(p, dry, st, g.Exclude);
                 else if (File.Exists(p)) RemoveFile(new FileInfo(p), dry, st);
             }
-            foreach (var sc in stopped) try { sc.Start(); } catch { }
+            foreach (var sc in stopped) try { sc.WaitForStatus(ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(20)); sc.Start(); } catch { Doka.Log("  " + Doka.F("Não deu para religar o serviço {0}; ele volta sozinho quando o Windows precisar.", sc.ServiceName)); }
             Doka.Log("  " + Doka.F("{0}: {1} em {2:N0} arquivos", Doka.T(g.Name), Doka.Size(st.Bytes), st.Files) + (st.Skipped > 0 ? "  " + Doka.F("({0} em uso, pulados)", st.Skipped) : ""));
             int idx = i; string txt = dry ? (st.Bytes == 0 ? Doka.T("vazio") : Doka.Size(st.Bytes)) : Doka.T("limpo");
             Doka.UI(() => onGroup(idx, txt));
