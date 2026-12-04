@@ -1,0 +1,420 @@
+Início ⇒ Home
+Limpeza ⇒ Cleanup
+Tweaks ⇒ Tweaks
+Desempenho ⇒ Performance
+Inicialização ⇒ Startup
+Disco ⇒ Disk
+Ferramentas ⇒ Tools
+Ajustes ⇒ Settings
+Atividade ⇒ Activity
+Fechar atividade ⇒ Close activity
+Expandir ⇒ Expand
+Recolher ⇒ Collapse
+Limpar o texto ⇒ Clear text
+Minimizar ⇒ Minimize
+Maximizar ⇒ Maximize
+Fechar ⇒ Close
+Arraste para mudar o tamanho ⇒ Drag to resize
+Atualizar a lista ⇒ Refresh list
+Administrador ⇒ Administrator
+Sem administrador: parte das funções vai falhar ⇒ Not running as administrator: some features will fail
+Como o PC está agora e os atalhos mais usados. ⇒ How your PC is doing right now, plus the most used shortcuts.
+Caches, logs e temporários de jogos, launchers e do Windows. Saves, configurações e jogos instalados não são tocados. ⇒ Caches, logs and temp files from games, launchers and Windows. Saves, settings and installed games are never touched.
+Cada tweak vale na hora em que liga. Ao desligar, o valor original do Windows volta. Os marcados com reinício só valem depois de reiniciar o PC. ⇒ Each tweak applies as soon as you turn it on. Turning it off restores the original Windows value. The ones marked restart only take effect after restarting the PC.
+Energia, memória e prioridade. Tudo aqui vale na hora. ⇒ Power, memory and priority. Everything here applies right away.
+O que abre sozinho quando o Windows liga. Desligar aqui é o mesmo que desligar no Gerenciador de Tarefas: nada é apagado e dá para religar. ⇒ What opens by itself when Windows starts. Turning it off here is the same as in Task Manager: nothing is deleted and you can turn it back on.
+Mostra as maiores pastas e os maiores arquivos de uma unidade. O Doka só mostra: quem decide o que apagar é você. ⇒ Shows the biggest folders and files on a drive. Doka only shows them: you decide what to delete.
+Comandos do próprio Windows para verificar, consertar e manter o PC. O resultado aparece em Atividade. ⇒ Built-in Windows commands to check, repair and maintain the PC. The output shows up in Activity.
+Como o próprio Doka se comporta. ⇒ How Doka itself behaves.
+Modo Jogo ⇒ Game Mode
+Desligado ⇒ Off
+Ligado ⇒ On
+Limpar agora ⇒ Clean now
+Ver detalhes ⇒ See details
+Analisando... ⇒ Scanning...
+Procurando caches, logs e arquivos temporários. ⇒ Looking for caches, logs and temp files.
+Analisar de novo ⇒ Scan again
+Limpar o que está ligado ⇒ Clean what is on
+Plano de energia ⇒ Power plan
+Economia ⇒ Power saver
+Equilibrado ⇒ Balanced
+Alto desempenho ⇒ High performance
+Desempenho máximo ⇒ Ultimate performance
+Memória ⇒ Memory
+Prioridade alta para programas abertos ⇒ High priority for open programs
+Vale até o programa ser fechado. Jogos com anti-cheat podem recusar. ⇒ Lasts until the program is closed. Games with anti-cheat may refuse.
+Processador ⇒ Processor
+Placa de vídeo ⇒ Graphics card
+Internet ⇒ Internet
+Processos ⇒ Processes
+em uso ⇒ in use
+medindo... ⇒ measuring...
+rodando ⇒ running
+indisponível ⇒ unavailable
+em uso de {0:N0} GB ⇒ in use of {0:N0} GB
+livres de {0:N0} GB ⇒ free of {0:N0} GB
+ping até 1.1.1.1 ⇒ ping to 1.1.1.1
+sem resposta ⇒ no response
+Em uso  {0:N1} GB ⇒ In use  {0:N1} GB
+Em cache  {0:N1} GB ⇒ Cached  {0:N1} GB
+Livre  {0:N1} GB ⇒ Free  {0:N1} GB
+{0:N1} GB em cache ⇒ {0:N1} GB cached
+Atalhos ⇒ Shortcuts
+Este PC ⇒ This PC
+Cache da memória ⇒ Memory cache
+Esvazia o que o Windows guarda na memória de arquivos já usados. ⇒ Empties what Windows keeps in memory from files it already used.
+Limpar cache ⇒ Clear cache
+Mudar plano ⇒ Change plan
+Ver tweaks ⇒ See tweaks
+{0} de {1} ligados ⇒ {0} of {1} on
+Limpa o cache da memória, usa o plano Desempenho máximo e dá prioridade alta ao jogo. Ao desligar, volta tudo. ⇒ Clears the memory cache, switches to Ultimate performance and gives the game high priority. Turning it off puts everything back.
+Liga sozinho com {0} {1} da sua lista. ⇒ Turns on by itself with {0} {1} from your list.
+jogo ⇒ game
+jogos ⇒ games
+Ligou sozinho quando o jogo abriu e desliga quando ele fechar. ⇒ Turned on when the game opened and turns off when it closes.
+Plano Desempenho máximo, cache da memória limpo e prioridade alta para o jogo em tela cheia. ⇒ Ultimate performance plan, memory cache cleared and high priority for the fullscreen game.
+O que limpar ⇒ What to clean
+Temporários do Windows ⇒ Windows temp files
+Pastas TEMP do usuário e do Windows. Arquivos em uso são pulados. ⇒ User and Windows TEMP folders. Files in use are skipped.
+Cache de shaders ⇒ Shader cache
+DirectX, NVIDIA, AMD, Intel e Steam. Os jogos recriam sozinhos, mas as primeiras partidas travam enquanto isso. Ligue só se algum jogo estiver com gráfico bugado. ⇒ DirectX, NVIDIA, AMD, Intel and Steam. Games rebuild it on their own, but the first matches stutter while they do. Turn on only if a game has broken graphics.
+vazio ⇒ empty
+Cache web, logs, dumps e temporários. Não mexe em jogos, saves nem downloads em andamento. ⇒ Web cache, logs, dumps and temp files. Doesn't touch games, saves or downloads in progress.
+Epic Games e jogos Unreal Engine ⇒ Epic Games and Unreal Engine games
+Logs, crashes e webcache de Fortnite, Valorant, Rocket League etc. Configurações e saves ficam. ⇒ Logs, crashes and webcache from Fortnite, Valorant, Rocket League etc. Settings and saves stay.
+Jogos Unity ⇒ Unity games
+Player.log, output_log e pastas Crashes. Saves ficam intactos. ⇒ Player.log, output_log and Crashes folders. Saves stay intact.
+Riot, Battle.net, EA, Ubisoft, GOG, Rockstar ⇒ Riot, Battle.net, EA, Ubisoft, GOG, Rockstar
+Logs e cache dos launchers. Não desloga nem remove jogos. ⇒ Launcher logs and cache. Doesn't sign you out or remove games.
+Minecraft, Roblox e FiveM ⇒ Minecraft, Roblox and FiveM
+Logs e crash-reports do Minecraft, logs do Roblox, cache de servidores do FiveM. ⇒ Minecraft logs and crash reports, Roblox logs, FiveM server cache.
+Cache dos navegadores ⇒ Browser cache
+Chrome, Edge, Brave, Opera, Vivaldi e Firefox. Só o cache: histórico, senhas e logins continuam. ⇒ Chrome, Edge, Brave, Opera, Vivaldi and Firefox. Cache only: history, passwords and logins stay.
+Cache do Discord ⇒ Discord cache
+Imagens e vídeos em cache. Não desloga. ⇒ Cached images and videos. Doesn't sign you out.
+Logs, dumps e relatórios de erro do Windows ⇒ Windows logs, dumps and error reports
+CrashDumps, Minidump, MEMORY.DMP, relatórios do WER e logs antigos de CBS/DISM. ⇒ CrashDumps, Minidump, MEMORY.DMP, WER reports and old CBS/DISM logs.
+Miniaturas e cache de ícones ⇒ Thumbnails and icon cache
+O Explorer recria sozinho. Os que estiverem em uso são pulados. ⇒ Explorer rebuilds them on its own. Files in use are skipped.
+Cache de Otimização de Entrega ⇒ Delivery Optimization cache
+Pedaços de atualizações que o Windows guarda para compartilhar com outros PCs. ⇒ Update pieces Windows keeps to share with other PCs.
+Downloads do Windows Update ⇒ Windows Update downloads
+Instaladores de atualizações já baixados. Use se o Windows Update estiver travado; ele baixa de novo o que faltar. ⇒ Update installers already downloaded. Use it if Windows Update is stuck; it downloads again whatever is missing.
+Esvaziar a Lixeira ⇒ Empty the Recycle Bin
+Apaga de vez tudo que está na Lixeira. Marque só se tiver certeza. ⇒ Permanently deletes everything in the Recycle Bin. Only turn on if you're sure.
+── ANÁLISE (nada é apagado) ── ⇒ ── SCAN (nothing is deleted) ──
+── LIMPEZA ── ⇒ ── CLEANUP ──
+Analisando ⇒ Scanning
+Limpando ⇒ Cleaning
+será esvaziada ⇒ will be emptied
+feito ⇒ done
+limpo ⇒ cleaned
+{0}: {1} em {2:N0} arquivos ⇒ {0}: {1} in {2:N0} files
+({0} em uso, pulados) ⇒ ({0} in use, skipped)
+({0:N0} em uso, pulados) ⇒ ({0:N0} in use, skipped)
+{0}: {1} ({2:N0} arquivos) ⇒ {0}: {1} ({2:N0} files)
+Dá para liberar ⇒ Can free up
+Liberado ⇒ Freed
+Liberado: ⇒ Freed:
+para liberar em {0:N0} arquivos de cache, log e temporários. ⇒ to free up in {0:N0} cache, log and temp files.
+liberados agora, {0:N0} arquivos apagados ⇒ freed just now, {0:N0} files deleted
+Limpar agora? ⇒ Clean now?
+Os caches, logs e temporários ligados serão apagados de vez. Saves, configurações e jogos instalados não são tocados. ⇒ The caches, logs and temp files that are on will be permanently deleted. Saves, settings and installed games are not touched.
+Abertos agora: {0}. O que estiver em uso é pulado; feche-os para limpar tudo. ⇒ Open right now: {0}. Anything in use is skipped; close them to clean everything.
+Limpar ⇒ Clean
+Limpeza automática: {0} liberados. ⇒ Automatic cleanup: {0} freed.
+Nenhuma limpeza feita ainda. ⇒ No cleanup done yet.
+hoje ⇒ today
+ontem ⇒ yesterday
+há {0} dias ⇒ {0} days ago
+Última limpeza {0} · {1} liberados em {2} {3} ⇒ Last cleanup {0} · {1} freed in {2} {3}
+limpeza ⇒ cleanup
+limpezas ⇒ cleanups
+Segurança ⇒ Safety
+Ponto de restauração antes de mudar ⇒ Restore point before changes
+Cria um ponto de restauração do Windows na primeira mudança de cada vez que você abre o app. ⇒ Creates a Windows restore point on the first change each time you open the app.
+Perfis ⇒ Profiles
+Perfil pronto ⇒ Ready-made profile
+Equilibrado liga só o que não tem contra. Competitivo liga também o que muda a sensação do PC. Padrão desliga tudo. ⇒ Balanced turns on only what has no downside. Competitive also turns on what changes how the PC feels. Default turns everything off.
+Padrão do Windows ⇒ Windows default
+Competitivo ⇒ Competitive
+Levar para outro PC ⇒ Take to another PC
+Exportar salva num arquivo quais tweaks estão ligados; importar aplica um arquivo desses. ⇒ Export saves which tweaks are on to a file; import applies one of those files.
+Importar ⇒ Import
+Exportar ⇒ Export
+reinício ⇒ restart
+Criar um ponto de restauração antes? ⇒ Create a restore point first?
+É uma cópia de segurança do Windows para voltar atrás se algo der errado.\n\nSua resposta fica salva e eu não pergunto de novo. Para mudar depois, use a primeira opção da tela Tweaks. ⇒ It's a Windows backup so you can go back if something goes wrong.\n\nYour answer is saved and I won't ask again. To change it later, use the first option on the Tweaks screen.
+Sim, criar ⇒ Yes, create
+Não, obrigado ⇒ No, thanks
+Continuar ⇒ Continue
+Cancelar ⇒ Cancel
+Desligado ⇒ Off
+(vale depois de reiniciar) ⇒ (takes effect after restart)
+Falhou ⇒ Failed
+falhou ⇒ failed
+nada a mudar, os tweaks já estão assim. ⇒ nothing to change, the tweaks are already like that.
+Liga ⇒ On
+Desliga ⇒ Off
+e mais {0}. ⇒ and {0} more.
+{0} tweaks vão mudar ({1} ligam, {2} desligam). Depois você ainda pode mudar cada um na lista. ⇒ {0} tweaks will change ({1} on, {2} off). You can still change each one in the list afterwards.
+Aplicar ⇒ Apply
+Aplicando: ⇒ Applying:
+{0} tweaks alterados ⇒ {0} tweaks changed
+{0} falharam ⇒ {0} failed
+Reinicie o PC para tudo valer. ⇒ Restart the PC for everything to take effect.
+Aplicar o perfil ⇒ Apply the profile
+Importar a configuração ⇒ Import the configuration
+Configuração exportada: ⇒ Configuration exported:
+Não deu para salvar a configuração: ⇒ Couldn't save the configuration:
+Esse arquivo não é uma configuração do Doka. ⇒ That file is not a Doka configuration.
+Jogos ⇒ Games
+Modo de Jogo ⇒ Windows Game Mode
+Dá prioridade ao jogo e segura atualizações e notificações enquanto você joga. ⇒ Prioritizes the game and holds back updates and notifications while you play.
+Desligar Game DVR e Xbox Game Bar ⇒ Turn off Game DVR and Xbox Game Bar
+Tira a gravação em segundo plano, que rouba FPS. Você perde o atalho Win+G. ⇒ Removes background recording, which steals FPS. You lose the Win+G shortcut.
+Prioridade de CPU e GPU para jogos ⇒ CPU and GPU priority for games
+Ajusta o agendador multimídia do Windows para favorecer jogos. ⇒ Tunes the Windows multimedia scheduler to favor games.
+Mais CPU para o programa em primeiro plano ⇒ More CPU for the foreground program
+O Windows passa a dar fatias de tempo mais curtas e favorece a janela em que você está. ⇒ Windows uses shorter time slices and favors the window you're in.
+Tela cheia exclusiva ⇒ Exclusive fullscreen
+Desliga as "otimizações de tela cheia" do Windows. Em alguns jogos reduz o atraso; em outros não muda nada. ⇒ Turns off Windows "fullscreen optimizations". In some games it lowers latency; in others it changes nothing.
+Agendamento de GPU por hardware ⇒ Hardware-accelerated GPU scheduling
+Pode reduzir a latência em placas GTX 1000 / RX 5000 ou mais novas. Se piorar, desligue. ⇒ May lower latency on GTX 1000 / RX 5000 or newer cards. If it gets worse, turn it off.
+Sistema ⇒ System
+Sem limitação de energia nos programas ⇒ No power throttling on programs
+Desliga o Power Throttling, que deixa programas em segundo plano mais lentos. ⇒ Turns off Power Throttling, which slows down background programs.
+Efeitos visuais no mínimo ⇒ Minimal visual effects
+Tira animações, transparência e sombras do Windows. As fontes continuam suavizadas. ⇒ Removes Windows animations, transparency and shadows. Fonts stay smooth.
+Sem apps em segundo plano ⇒ No background apps
+Apps da Microsoft Store deixam de rodar sem você abrir. ⇒ Microsoft Store apps stop running unless you open them.
+Sem sugestões nem apps instalados sozinhos ⇒ No suggestions or auto-installed apps
+Tira dicas, anúncios do menu Iniciar e a instalação automática de apps sugeridos. ⇒ Removes tips, Start menu ads and the automatic install of suggested apps.
+Abrir programas mais rápido ao ligar ⇒ Open programs faster at startup
+Remove a espera antes dos programas de inicialização e deixa os menus mais ágeis. ⇒ Removes the delay before startup programs and makes menus snappier.
+Sem atalho das Teclas de Aderência ⇒ No Sticky Keys shortcut
+Acaba com o aviso que tira você do jogo ao apertar Shift cinco vezes. ⇒ Stops the popup that pulls you out of the game when you press Shift five times.
+Telemetria no mínimo ⇒ Minimal telemetry
+Reduz o envio de dados de diagnóstico ao nível mais baixo que a sua edição do Windows permite. ⇒ Lowers diagnostic data to the lowest level your Windows edition allows.
+Sem hibernação ⇒ No hibernation
+Libera vários GB do disco. Você perde Hibernar e a Inicialização Rápida. Evite em notebook. ⇒ Frees several GB of disk. You lose Hibernate and Fast Startup. Avoid on laptops.
+Teclado e mouse ⇒ Keyboard and mouse
+Repetição de teclas mais rápida ⇒ Faster key repeat
+Ao segurar uma tecla, ela começa a repetir mais cedo e na velocidade máxima. ⇒ When you hold a key, it starts repeating sooner and at full speed.
+Sem aceleração do mouse ⇒ No mouse acceleration
+Mira 1:1 em jogos de tiro. Muda a sensação do mouse no Windows inteiro. ⇒ 1:1 aim in shooters. Changes how the mouse feels across all of Windows.
+Rede de baixa latência ⇒ Low-latency network
+Desliga o algoritmo de Nagle e o limite de rede multimídia. Ajuda o ping em alguns jogos. ⇒ Turns off Nagle's algorithm and the multimedia network limit. Helps ping in some games.
+Sem envio de atualizações para outros PCs ⇒ No sending updates to other PCs
+O Windows para de usar a sua internet para mandar atualizações a outros computadores. ⇒ Windows stops using your internet to send updates to other computers.
+DNS da Cloudflare (1.1.1.1) ⇒ Cloudflare DNS (1.1.1.1)
+Troca o DNS da sua conexão por um rápido e estável. Ao desligar, volta para o DNS que estava antes. ⇒ Switches your connection's DNS to a fast, stable one. Turning it off restores the DNS you had before.
+Processos em segundo plano ⇒ Background processes
+Agrupar os serviços do Windows ⇒ Group Windows services
+O Windows abre um processo para cada serviço. Agrupar derruba dezenas de uma vez. ⇒ Windows opens one process per service. Grouping drops dozens at once.
+Sem serviços de telemetria ⇒ No telemetry services
+Desliga os serviços que coletam e enviam dados de uso para a Microsoft. ⇒ Turns off the services that collect and send usage data to Microsoft.
+Sem mapas, localização e modo demonstração ⇒ No maps, location or demo mode
+Apps que pedem a sua localização deixam de recebê-la. ⇒ Apps that ask for your location stop getting it.
+Sem serviços raramente usados ⇒ No rarely used services
+Fax, compartilhamento do Media Player, telefone, carteira e Windows Insider. ⇒ Fax, Media Player sharing, phone, wallet and Windows Insider.
+Sem impressão ⇒ No printing
+Só ligue se você não usa impressora nem "Imprimir em PDF". ⇒ Only turn on if you don't use a printer or "Print to PDF".
+Sem Bluetooth ⇒ No Bluetooth
+Só ligue se você não usa fone, controle ou mouse Bluetooth. ⇒ Only turn on if you don't use Bluetooth headphones, controllers or mice.
+Sem indexação de pesquisa ⇒ No search indexing
+Para de indexar arquivos em segundo plano. A busca do Windows fica mais lenta. ⇒ Stops indexing files in the background. Windows search gets slower.
+Sem pré-carregamento de programas ⇒ No program preloading
+Desliga o SysMain. Em SSD muda pouco; em HD os programas podem abrir mais devagar. ⇒ Turns off SysMain. On an SSD it changes little; on an HDD programs may open slower.
+Limpar cache da memória ⇒ Clear memory cache
+Esvazia a parte "Em cache". Bom antes de abrir um jogo pesado; o Windows volta a encher com o uso. ⇒ Empties the "Cached" part. Good before opening a heavy game; Windows fills it again as you use the PC.
+Enxugar programas abertos ⇒ Trim open programs
+Tira da parte "Em uso" o que os programas não estão usando. Eles podem ficar um instante mais lentos ao voltar. ⇒ Takes from "In use" what programs aren't using. They may be a bit slower for a moment when you go back to them.
+Enxugar ⇒ Trim
+Limpar o cache sozinho ⇒ Clear the cache automatically
+Com o Doka aberto (pode ficar minimizado), esvazia o cache quando a memória livre cai abaixo de 1,5 GB. ⇒ While Doka is open (it can be minimized), empties the cache when free memory drops below 1.5 GB.
+Limpando o cache da memória... ⇒ Clearing the memory cache...
+Cache da memória limpo: {0:N1} GB antes, {1:N1} GB agora. ⇒ Memory cache cleared: {0:N1} GB before, {1:N1} GB now.
+Não foi possível limpar o cache da memória (precisa de administrador). ⇒ Couldn't clear the memory cache (needs administrator).
+Enxugando os programas abertos... ⇒ Trimming open programs...
+Programas enxugados ({0}): memória disponível foi de {1:N1} GB para {2:N1} GB. ⇒ Programs trimmed ({0}): available memory went from {1:N1} GB to {2:N1} GB.
+Cache da memória limpo sozinho ({0:N1} GB). ⇒ Memory cache cleared automatically ({0:N1} GB).
+Ativo agora: ⇒ Active now:
+(personalizado) ⇒ (custom)
+Plano de energia: ⇒ Power plan:
+o Windows recusou esse plano neste PC ⇒ Windows refused that plan on this PC
+Nenhum programa com janela aberto agora ⇒ No program with a window open right now
+Prioridade de {0}.exe: {1} ⇒ Priority of {0}.exe: {1}
+alta ⇒ high
+normal ⇒ normal
+Não deu para mudar a prioridade: o programa é protegido ou tem anti-cheat. ⇒ Couldn't change the priority: the program is protected or has anti-cheat.
+Modo Jogo automático ⇒ Automatic Game Mode
+Ligar sozinho com estes jogos ⇒ Turn on by itself with these games
+Com o Doka aberto (pode ficar na bandeja), o Modo Jogo liga quando um jogo da lista abre e desliga quando ele fecha. ⇒ While Doka is open (it can sit in the tray), Game Mode turns on when a game from the list opens and off when it closes.
+Nenhum jogo na lista ainda ⇒ No games on the list yet
+Adicionar outro jogo ⇒ Add another game
+Escolha o .exe do jogo ou um que esteja aberto agora. ⇒ Pick the game's .exe or one that is open right now.
+Escolha o .exe do jogo ⇒ Pick the game's .exe
+Dos abertos ⇒ From open programs
+Procurar .exe ⇒ Browse .exe
+Tirar ⇒ Remove
+Ao ligar o Modo Jogo ⇒ When Game Mode turns on
+Relógio do Windows em 0,5 ms ⇒ Windows timer at 0.5 ms
+O Windows passa a contar o tempo de 15,6 ms para 0,5 ms. Em vários jogos deixa os frames mais estáveis e o mouse mais imediato. Volta ao normal ao desligar. ⇒ Windows ticks every 0.5 ms instead of 15.6 ms. In many games frames get steadier and the mouse feels more immediate. Back to normal when it turns off.
+Fechar ao ligar o Modo Jogo ⇒ Close when Game Mode turns on
+Nenhum programa na lista ainda ⇒ No programs on the list yet
+Adicionar outro programa ⇒ Add another program
+Libera memória e processador para o jogo: navegador, OneDrive, apps de RGB... Não reabrem ao desligar. Não ponha o launcher do seu jogo (Steam, Epic, Riot): o jogo fecharia junto. ⇒ Frees memory and CPU for the game: browser, OneDrive, RGB apps... They don't reopen when it turns off. Don't add your game's launcher (Steam, Epic, Riot): the game would close too.
+Fechar no Modo Jogo ⇒ Close in Game Mode
+Escolha o .exe do programa ⇒ Pick the program's .exe
+Programas ⇒ Programs
+{0}.exe adicionado. ⇒ {0}.exe added.
+{0}.exe já está na lista. ⇒ {0}.exe is already on the list.
+{0}.exe é do Windows e não pode ser fechado. ⇒ {0}.exe belongs to Windows and can't be closed.
+Nenhum programa aberto para escolher agora. ⇒ No open program to pick right now.
+Modo Jogo: relógio do Windows em {0:N1} ms. ⇒ Game Mode: Windows timer at {0:N1} ms.
+Modo Jogo ligado sozinho: {0} abriu. ⇒ Game Mode turned on by itself: {0} opened.
+Modo Jogo ligado: cache da memória limpo; o jogo em tela cheia vai ganhar prioridade alta. ⇒ Game Mode on: memory cache cleared; the fullscreen game will get high priority.
+Modo Jogo ligado para {0}. ⇒ Game Mode on for {0}.
+Modo Jogo desligado: plano de energia e prioridades de volta ao que eram. ⇒ Game Mode off: power plan and priorities back to what they were.
+Modo Jogo: fechou ⇒ Game Mode: closed
+Modo Jogo: prioridade alta para {0}.exe ⇒ Game Mode: high priority for {0}.exe
+Abrem com o Windows ⇒ Open with Windows
+Inicialização: ⇒ Startup:
+ligado ⇒ on
+desligado ⇒ off
+Inicialização: não deu para mudar {0} ({1}) ⇒ Startup: couldn't change {0} ({1})
+Nenhum programa configurado para abrir com o Windows ⇒ No program set to open with Windows
+Saúde dos discos ⇒ Disk health
+Lendo os discos... ⇒ Reading disks...
+Analisar ⇒ Scan
+Unidade ⇒ Drive
+{0:N0} GB livres de {1:N0} GB. A análise leva de alguns segundos a alguns minutos. ⇒ {0:N0} GB free of {1:N0} GB. Scanning takes from a few seconds to a few minutes.
+Maiores pastas em ⇒ Biggest folders on
+Maiores arquivos ⇒ Biggest files
+{0:N0}% do que foi lido ⇒ {0:N0}% of what was read
+Abrir ⇒ Open
+Mostrar ⇒ Show
+Disco {0}: {1} lidos em {2} pastas. ⇒ Disk {0}: {1} read in {2} folders.
+Disco: a análise falhou ⇒ Disk: the scan failed
+Saudável ⇒ Healthy
+Atenção: faça backup ⇒ Warning: back up your files
+Com defeito: faça backup já ⇒ Failing: back up now
+Estado desconhecido ⇒ Unknown status
+{0}% de desgaste ⇒ {0}% worn
+{0:N0} h ligado ⇒ {0:N0} h powered on
+{0} erros de leitura ⇒ {0} read errors
+Não deu para ler a saúde dos discos ⇒ Couldn't read disk health
+Nenhum disco encontrado ⇒ No disks found
+Verificar e consertar ⇒ Check and repair
+Arquivos do sistema ⇒ System files
+Verificar ⇒ Check
+Confere e conserta arquivos do Windows corrompidos (sfc /scannow). Leva de 5 a 15 minutos. ⇒ Checks and repairs corrupted Windows files (sfc /scannow). Takes 5 to 15 minutes.
+Imagem do Windows ⇒ Windows image
+Reparar ⇒ Repair
+Baixa da Microsoft o que estiver danificado (DISM RestoreHealth). Precisa de internet. ⇒ Downloads anything damaged from Microsoft (DISM RestoreHealth). Needs internet.
+Procura erros no sistema de arquivos sem reiniciar (chkdsk /scan). Só verifica, não altera nada. ⇒ Looks for file system errors without restarting (chkdsk /scan). Only checks, changes nothing.
+Manutenção ⇒ Maintenance
+Componentes antigos do Windows ⇒ Old Windows components
+Remove versões de atualizações já substituídas. Pode liberar alguns GB. ⇒ Removes update versions that were already replaced. Can free a few GB.
+Unidade do sistema ⇒ System drive
+Otimizar ⇒ Optimize
+Faz TRIM se for SSD ou desfragmenta se for HD. O Windows escolhe o método certo. ⇒ Runs TRIM on an SSD or defragments an HDD. Windows picks the right method.
+Cache de DNS ⇒ DNS cache
+Resolve sites e jogos que não conectam por causa de endereço antigo guardado. ⇒ Fixes sites and games that won't connect because of an old saved address.
+Rede ⇒ Network
+DNS mais rápido ⇒ Fastest DNS
+Medir ⇒ Measure
+Compara Cloudflare, Google, Quad9, OpenDNS e o DNS atual da sua conexão. Você escolhe qual usar; dá para voltar ao original. ⇒ Compares Cloudflare, Google, Quad9, OpenDNS and your connection's current DNS. You pick which to use; you can go back to the original.
+Teste de ping ⇒ Ping test
+Testar ⇒ Test
+Mede dez vezes o tempo de resposta até a Cloudflare (1.1.1.1) e mostra a média e as perdas. ⇒ Measures the response time to Cloudflare (1.1.1.1) ten times and shows the average and losses.
+Redefinir a rede do Windows ⇒ Reset Windows networking
+Redefinir ⇒ Reset
+Para quando a internet quebra de vez: volta Winsock e TCP/IP ao padrão. Exige reiniciar. ⇒ For when the internet is completely broken: resets Winsock and TCP/IP to default. Requires a restart.
+As configurações de rede do Windows voltam ao padrão. Isso conserta conexão quebrada, mas apaga IP fixo e pode exigir reconfigurar VPN. Depois é preciso reiniciar o PC. ⇒ Windows network settings go back to default. This fixes broken connections, but removes static IPs and may require setting up your VPN again. The PC must be restarted afterwards.
+Ponto de restauração ⇒ Restore point
+Criar agora ⇒ Create now
+Guarda o estado atual do Windows para poder voltar atrás depois. ⇒ Saves the current state of Windows so you can go back later.
+Programas que abrem com o Windows ⇒ Programs that open with Windows
+Vai para a tela Inicialização, onde dá para desligar o que você não usa. ⇒ Goes to the Startup screen, where you can turn off what you don't use.
+concluído. ⇒ done.
+Criando ponto de restauração (pode levar um minuto)... ⇒ Creating restore point (may take a minute)...
+Ponto de restauração criado. ⇒ Restore point created.
+O Windows já tem um ponto das últimas 24 horas e não deixa criar outro. Esse ponto recente serve. ⇒ Windows already has a point from the last 24 hours and won't allow another. That recent point will do.
+Não foi possível criar ⇒ Couldn't create it
+código {0} ⇒ code {0}
+Atual da conexão ⇒ Current connection DNS
+Medindo o DNS {0}... ⇒ Measuring {0} DNS...
+em uso agora ⇒ in use now
+Usar este ⇒ Use this
+Voltar ao DNS original ⇒ Back to original DNS
+Desfaz a troca e devolve o DNS que a conexão tinha antes do Doka. ⇒ Undoes the change and restores the DNS the connection had before Doka.
+Voltar ⇒ Restore
+DNS mais rápido aqui: {0} ({1:N0} ms). ⇒ Fastest DNS here: {0} ({1:N0} ms).
+DNS trocado para {0} ({1}). ⇒ DNS switched to {0} ({1}).
+DNS de volta ao original da conexão. ⇒ DNS back to the connection's original.
+nenhuma conexão de rede ativa encontrada ⇒ no active network connection found
+o Windows recusou a troca de DNS (código {0}) ⇒ Windows refused the DNS change (code {0})
+Apps que vêm com o Windows ⇒ Apps that come with Windows
+Lendo os apps instalados... ⇒ Reading installed apps...
+Não deu para ler os apps instalados ⇒ Couldn't read installed apps
+Nenhum app desnecessário instalado ⇒ No unnecessary apps installed
+Este Windows já está limpo. ⇒ This Windows is already clean.
+Remove só para a sua conta. Qualquer um volta pela Microsoft Store. ⇒ Removes only for your account. Any of them can come back from the Microsoft Store.
+Remover todos ⇒ Remove all
+Remover os {0} de uma vez ⇒ Remove all {0} at once
+Remover ⇒ Remove
+Remover {0}? ⇒ Remove {0}?
+Remover {0} apps? ⇒ Remove {0} apps?
+Sai só da sua conta e pode ser instalado de novo pela Microsoft Store. ⇒ It's removed only from your account and can be installed again from the Microsoft Store.
+Removendo {0}... ⇒ Removing {0}...
+Removido: ⇒ Removed:
+Não deu para remover {0}: {1} ⇒ Couldn't remove {0}: {1}
+Notícias ⇒ News
+Clima ⇒ Weather
+Obter Ajuda ⇒ Get Help
+Dicas ⇒ Tips
+Paciência (Solitaire) ⇒ Solitaire
+Pessoas ⇒ People
+Hub de Comentários ⇒ Feedback Hub
+Filmes e TV ⇒ Movies & TV
+Office (convite para assinar) ⇒ Office (subscription prompt)
+Mapas ⇒ Maps
+Teams (pessoal) ⇒ Teams (personal)
+Vincular ao Celular ⇒ Phone Link
+Portal de Realidade Misturada ⇒ Mixed Reality Portal
+Visualizador 3D ⇒ 3D Viewer
+Email e Calendário ⇒ Mail and Calendar
+Segundo plano ⇒ Background
+Abrir com o Windows ⇒ Open with Windows
+Abre escondido perto do relógio quando você entra no Windows, para o Modo Jogo automático, o atalho e a limpeza semanal funcionarem sem lembrar de abrir. ⇒ Opens hidden near the clock when you sign in to Windows, so automatic Game Mode, the shortcut and the weekly cleanup work without you having to remember to open it.
+Abrir com o Windows: ⇒ Open with Windows:
+Atalho Ctrl+Alt+M ⇒ Ctrl+Alt+M shortcut
+Limpa o cache da memória de qualquer lugar, até no meio do jogo em tela cheia. Um bipe confirma. ⇒ Clears the memory cache from anywhere, even in the middle of a fullscreen game. A beep confirms it.
+Atalho Ctrl+Alt+M ligado. ⇒ Ctrl+Alt+M shortcut on.
+Atalho Ctrl+Alt+M: outro programa já usa essa combinação. ⇒ Ctrl+Alt+M shortcut: another program already uses that combination.
+Atalho Ctrl+Alt+M: cache da memória limpo ({0:N1} GB liberados). ⇒ Ctrl+Alt+M shortcut: memory cache cleared ({0:N1} GB freed).
+Limpar sozinho toda semana ⇒ Clean automatically every week
+Roda a limpeza padrão quando a última tem 7 dias ou mais, em silêncio, e avisa quanto liberou. ⇒ Runs the default cleanup quietly when the last one is 7 or more days old, and tells you how much it freed.
+Idioma ⇒ Language
+Idioma do Doka ⇒ Doka language
+Ao trocar, o Doka fecha e abre de novo no idioma escolhido. ⇒ When you switch, Doka closes and reopens in the chosen language.
+Sobre ⇒ About
+Backup dos tweaks e preferências ficam na pasta do Doka. Desligar um tweak volta o valor guardado lá. ⇒ Tweak backups and preferences are kept in Doka's folder. Turning a tweak off restores the value saved there.
+Abrir pasta ⇒ Open folder
+Versão nova ⇒ New version
+O Doka procura sozinho uma vez por dia e avisa perto do relógio. ⇒ Doka checks by itself once a day and lets you know near the clock.
+Procurar ⇒ Check
+Baixar ⇒ Download
+Versão {0} disponível ⇒ Version {0} available
+Abre a página da versão nova para baixar. Feche o Doka antes de trocar o arquivo. ⇒ Opens the new version's page to download it. Close Doka before replacing the file.
+Doka {0} disponível. Veja em Ajustes. ⇒ Doka {0} available. See Settings.
+Doka {0} disponível. ⇒ Doka {0} available.
+O Doka já está na versão mais nova. ⇒ Doka is already up to date.
+Não deu para procurar atualização ⇒ Couldn't check for updates
+Abrir o Doka ⇒ Open Doka
+Sair ⇒ Exit
+Continuo aqui, perto do relógio. Dois cliques para abrir. ⇒ I'm still here, near the clock. Double-click to open.
+Espere a tarefa terminar para fechar. ⇒ Wait for the task to finish before closing.
+Não deu para salvar as preferências ⇒ Couldn't save preferences

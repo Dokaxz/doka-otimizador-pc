@@ -1,0 +1,8 @@
+# Executavel gerado e arquivos de analise local
+Doka.exe
+*.zip
+codigo/graphify-out/
+pedidos-de-revisao-antivirus.md
+bin/
+obj/
+.claude/

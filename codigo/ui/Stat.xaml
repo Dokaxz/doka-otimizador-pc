@@ -1,0 +1,26 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        BorderBrush="#1E1E1E" Padding="20,16,20,17">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <StackPanel>
+      <TextBlock x:Name="c" Foreground="#B4B4B4" FontSize="12.5"/>
+      <TextBlock x:Name="n" Foreground="#FFFFFF" FontFamily="Bahnschrift, Segoe UI" FontSize="26" FontWeight="Light" Typography.NumeralAlignment="Tabular" Margin="-1,6,0,1" Text="--"/>
+      <TextBlock x:Name="s" Foreground="#8C8C8C" FontSize="12"/>
+    </StackPanel>
+    <!-- grafico: linha no destaque e uma area que some para baixo -->
+    <Canvas x:Name="g" Grid.Column="1" Height="38" Margin="22,0,0,3" VerticalAlignment="Bottom" ClipToBounds="True">
+      <Polygon x:Name="a" StrokeThickness="0">
+        <Polygon.Fill>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#40C8FF3D" Offset="0"/><GradientStop Color="#00C8FF3D" Offset="1"/>
+          </LinearGradientBrush>
+        </Polygon.Fill>
+      </Polygon>
+      <Polyline x:Name="l" Stroke="#C8FF3D" StrokeThickness="1.4" StrokeLineJoin="Round"/>
+      <Ellipse x:Name="dot" Width="5" Height="5" Fill="#C8FF3D" Visibility="Collapsed"/>
+    </Canvas>
+    <Border x:Name="bt" Grid.Column="1" Height="4" Margin="22,0,0,5" VerticalAlignment="Bottom" Background="#222222" CornerRadius="2" Visibility="Collapsed">
+      <Border x:Name="bf" Background="#C8FF3D" HorizontalAlignment="Left" Width="0" CornerRadius="2"/>
+    </Border>
+  </Grid>
+</Border>
