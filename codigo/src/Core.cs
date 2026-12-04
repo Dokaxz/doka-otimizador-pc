@@ -199,6 +199,8 @@ public static class Doka
     }
 
     // Roda um programa do Windows e manda a saida para a atividade; linhas com % vao para o status (progresso).
+    // CmdErrors conta os comandos que sairam com erro (as Ferramentas zeram antes e conferem depois).
+    public static int CmdErrors;
     public static int RunCmd(string exe, string args, Encoding enc = null, bool progress = true)
     {
         if (enc == null) enc = Encoding.GetEncoding(CultureInfo.CurrentCulture.TextInfo.OEMCodePage);
@@ -221,6 +223,7 @@ public static class Doka
             p.WaitForExit();
             string e = errTask.Result.Trim();
             if (e != "") Log("  " + e);
+            if (p.ExitCode != 0) { CmdErrors++; Log("  " + F("{0} terminou com código de erro {1}.", exe, p.ExitCode)); }
             return p.ExitCode;
         }
     }

@@ -170,6 +170,11 @@ public static class Tweaks
         finally { SaveBackup(); }
     }
 
+    static void Powercfg(string args)      // erro vira excecao: o tweak mostra "Falhou" em vez de "Ligado"
+    {
+        int code = Doka.RunCmd("powercfg.exe", args);
+        if (code != 0) throw new Exception(Doka.F("powercfg terminou com código {0}", code));
+    }
     static RegEntry R(string path, string name, object on, string kind = "DWord", object off = null) { return new RegEntry { Path = path, Name = name, On = on, Kind = kind, Off = off }; }
     // Servico desativado (4) quando ligado; def = inicio padrao do Windows (2 automatico, 3 manual)
     static RegEntry Svc(string name, int def) { return R(@"HKLM:\SYSTEM\CurrentControlSet\Services\" + name, "Start", 4, "DWord", def); }
@@ -344,7 +349,7 @@ public static class Tweaks
                     Reg = { R(@"HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection", "AllowTelemetry", 0) } },
                 new Tweak { Name = "Sem hibernação", Desc = "Libera vários GB do disco. Você perde Hibernar e a Inicialização Rápida. Evite em notebook.",
                     Test = () => { object v; string k; return ReadReg(@"HKLM:\SYSTEM\CurrentControlSet\Control\Power", "HibernateEnabled", out v, out k) && Convert.ToInt64(v) == 0; },
-                    On = () => Doka.RunCmd("powercfg.exe", "/hibernate off"), Off = () => Doka.RunCmd("powercfg.exe", "/hibernate on") },
+                    On = () => Powercfg("/hibernate off"), Off = () => Powercfg("/hibernate on") },
             } },
             new Section { Title = "Teclado e mouse", Items = new List<Tweak> {
                 new Tweak { Name = "Repetição de teclas mais rápida", Reboot = true, Desc = "Ao segurar uma tecla, ela começa a repetir mais cedo e na velocidade máxima.",

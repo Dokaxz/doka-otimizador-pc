@@ -424,3 +424,6 @@ não deu para esvaziar (código 0x{0:X8}) ⇒ couldn't empty it (code 0x{0:X8})
 Continuar sem ponto de restauração? ⇒ Continue without a restore point?
 Não foi possível criar o ponto de restauração (o motivo está na atividade). Se continuar, as mudanças são feitas sem essa cópia de segurança. ⇒ The restore point couldn't be created (the reason is in the activity log). If you continue, the changes are made without this backup.
 O backup dos tweaks (backup.json) não pôde ser lido. Uma cópia foi guardada em {0}. ⇒ The tweak backup (backup.json) couldn't be read. A copy was saved to {0}.
+{0} terminou com código de erro {1}. ⇒ {0} finished with error code {1}.
+terminou com erro (veja acima). ⇒ finished with an error (see above).
+powercfg terminou com código {0} ⇒ powercfg finished with code {0}
