@@ -86,7 +86,8 @@ static partial class App
     // ═════════ TWEAKS ═════════
     static List<CheckBox> TweakSwitches = new List<CheckBox>();
     static bool restoreDone;
-    static void ConfirmRestorePoint()
+    // false = o ponto nao foi criado e a pessoa preferiu nao mudar nada sem ele.
+    static bool ConfirmRestorePoint()
     {
         if (Doka.S.Restore == "ask")
         {
@@ -94,13 +95,21 @@ static partial class App
             Doka.S.Restore = yes ? "yes" : "no"; Doka.SaveSettings();
             RestoreSwitch.IsChecked = yes;
         }
-        if (Doka.S.Restore == "yes" && !restoreDone) { restoreDone = true; Doka.Work(() => Tweaks.NewRestorePoint()); }      // um por vez que o app abre
+        if (Doka.S.Restore == "yes" && !restoreDone)      // um por vez que o app abre
+        {
+            bool ok = false;
+            Doka.Work(() => ok = Tweaks.NewRestorePoint());
+            if (!ok && !Ui.Ask("Continuar sem ponto de restauração?", "Não foi possível criar o ponto de restauração (o motivo está na atividade). Se continuar, as mudanças são feitas sem essa cópia de segurança.", "Continuar", "Cancelar"))
+                return false;
+            restoreDone = true;
+        }
+        return true;
     }
     static void UpdateTweakCount() { HomeTweakRow.Value.Text = Doka.F("{0} de {1} ligados", TweakSwitches.Count(s => s.IsChecked == true), TweakSwitches.Count); }
     static void SwitchTweak(CheckBox sw)
     {
         var t = (Tweak)sw.Tag; bool want = sw.IsChecked == true;
-        if (want) ConfirmRestorePoint();
+        if (want && !ConfirmRestorePoint()) { sw.IsChecked = Tweaks.Test(t); return; }
         Doka.Work(() =>
         {
             try
@@ -123,7 +132,7 @@ static partial class App
         if (changes.Count > 10) lines.Add(Doka.F("e mais {0}.", changes.Count - 10));
         string msg = Doka.F("{0} tweaks vão mudar ({1} ligam, {2} desligam). Depois você ainda pode mudar cada um na lista.", changes.Count, on, changes.Count - on) + "\n\n" + string.Join("\n", lines);
         if (!Ui.Ask(Doka.T(what) + "?", msg, "Aplicar")) return;
-        if (on > 0) ConfirmRestorePoint();
+        if (on > 0 && !ConfirmRestorePoint()) return;
         int fail = 0;
         var items = changes.Select(s => (Tweak)s.Tag).ToList();
         Doka.Work(() =>

@@ -62,6 +62,7 @@ static partial class App
             Doka.LoadSettings();
             Tweaks.LoadBackup();
             Build();
+            if (Tweaks.BackupNote != null) Doka.Log(Tweaks.BackupNote);
             string st = Environment.GetEnvironmentVariable("DOKA_SELFTEST");
             if (st != null) File.WriteAllText(st, "native=exe csharp");
             string check = Environment.GetEnvironmentVariable("DOKA_LANGCHECK");      // teste: lista textos da janela que ficaram em portugues
@@ -384,7 +385,7 @@ static partial class App
                     if (t.Confirm != null && !Ui.Ask(Doka.T(t.Name) + "?", t.Confirm, t.Btn)) return;
                     ShowLog(true);
                     Doka.Log(""); Doka.Log(Doka.T(t.Name)); StatusText.Text = Doka.T(t.Name) + "...";
-                    Doka.Work(() => { t.Run(); Doka.Log(Doka.T(t.Name) + ": " + Doka.T("concluído.")); });
+                    Doka.Work(() => { Doka.CmdErrors = 0; t.Run(); Doka.Log(Doka.T(t.Name) + ": " + Doka.T(Doka.CmdErrors == 0 ? "concluído." : "terminou com erro (veja acima).")); });
                 };
                 r.Slot.Content = b;
             }

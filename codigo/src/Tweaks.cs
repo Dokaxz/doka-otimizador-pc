@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Management;
 using System.ServiceProcess;
@@ -23,10 +24,23 @@ public static class Tweaks
     // ── backup ──
     public static List<Dictionary<string, object>> BackupReg = new List<Dictionary<string, object>>();
     public static Dictionary<string, string> BackupDns = new Dictionary<string, string>();
+    public static string BackupNote;      // aviso para a atividade quando o backup.json estava ilegivel
     public static void LoadBackup()
     {
         var j = Doka.ReadJson(Doka.BackupFile);
-        if (j == null) return;
+        if (j == null)
+        {
+            // Existe mas nao deu para ler: guarda uma copia antes que o proximo tweak grave por cima e os originais se percam.
+            if (File.Exists(Doka.BackupFile))
+                try
+                {
+                    string copy = Doka.BackupFile + ".ilegivel-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
+                    File.Copy(Doka.BackupFile, copy);
+                    BackupNote = Doka.F("O backup dos tweaks (backup.json) não pôde ser lido. Uma cópia foi guardada em {0}.", copy);
+                }
+                catch { }
+            return;
+        }
         var reg = j.ContainsKey("Reg") ? j["Reg"] as ArrayList : null;
         if (reg != null) foreach (object o in reg) { var e = o as Dictionary<string, object>; if (e != null) BackupReg.Add(e); }
         var dns = j.ContainsKey("Dns") ? j["Dns"] as Dictionary<string, object> : null;
@@ -156,6 +170,11 @@ public static class Tweaks
         finally { SaveBackup(); }
     }
 
+    static void Powercfg(string args)      // erro vira excecao: o tweak mostra "Falhou" em vez de "Ligado"
+    {
+        int code = Doka.RunCmd("powercfg.exe", args);
+        if (code != 0) throw new Exception(Doka.F("powercfg terminou com código {0}", code));
+    }
     static RegEntry R(string path, string name, object on, string kind = "DWord", object off = null) { return new RegEntry { Path = path, Name = name, On = on, Kind = kind, Off = off }; }
     // Servico desativado (4) quando ligado; def = inicio padrao do Windows (2 automatico, 3 manual)
     static RegEntry Svc(string name, int def) { return R(@"HKLM:\SYSTEM\CurrentControlSet\Services\" + name, "Start", 4, "DWord", def); }
@@ -189,15 +208,18 @@ public static class Tweaks
     {
         var cfgs = NetConfigs();
         if (cfgs.Count == 0) throw new Exception(Doka.T("nenhuma conexão de rede ativa encontrada"));
-        foreach (var c in cfgs)
+        try
         {
-            string id = Doka.Str(c["SettingID"]);
-            if (!BackupDns.ContainsKey(id))
-                using (var k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\" + id))
-                    BackupDns[id] = k == null ? "" : Doka.Str(k.GetValue("NameServer"));
-            SetDns(c, servers);
+            foreach (var c in cfgs)
+            {
+                string id = Doka.Str(c["SettingID"]);
+                if (!BackupDns.ContainsKey(id))
+                    using (var k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\" + id))
+                        BackupDns[id] = k == null ? "" : Doka.Str(k.GetValue("NameServer"));
+                SetDns(c, servers);
+            }
         }
-        SaveBackup();
+        finally { SaveBackup(); }      // mesmo se uma conexao recusar, o original das que ja mudaram fica salvo
         Doka.RunCmd("ipconfig.exe", "/flushdns");
     }
     // Devolve o DNS fixo que a conexao tinha; se era automatico (ou o backup so tem DNS do proprio Doka), volta para automatico.
@@ -206,7 +228,10 @@ public static class Tweaks
         foreach (var c in NetConfigs())
         {
             string id = Doka.Str(c["SettingID"]);
-            string saved; BackupDns.TryGetValue(id, out saved);
+            string saved;
+            // Conexao sem backup: o Doka nunca mexeu nela. So volta ao automatico se estiver com um DNS da lista do Doka;
+            // um DNS fixo que a pessoa configurou fica como esta.
+            if (!BackupDns.TryGetValue(id, out saved) && !DnsOf(c).All(x => KnownDns.Contains(x))) continue;
             var orig = (saved ?? "").Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
             bool mine = orig.All(x => KnownDns.Contains(x));
             SetDns(c, orig.Length > 0 && !mine ? orig : null);
@@ -324,7 +349,7 @@ public static class Tweaks
                     Reg = { R(@"HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection", "AllowTelemetry", 0) } },
                 new Tweak { Name = "Sem hibernação", Desc = "Libera vários GB do disco. Você perde Hibernar e a Inicialização Rápida. Evite em notebook.",
                     Test = () => { object v; string k; return ReadReg(@"HKLM:\SYSTEM\CurrentControlSet\Control\Power", "HibernateEnabled", out v, out k) && Convert.ToInt64(v) == 0; },
-                    On = () => Doka.RunCmd("powercfg.exe", "/hibernate off"), Off = () => Doka.RunCmd("powercfg.exe", "/hibernate on") },
+                    On = () => Powercfg("/hibernate off"), Off = () => Powercfg("/hibernate on") },
             } },
             new Section { Title = "Teclado e mouse", Items = new List<Tweak> {
                 new Tweak { Name = "Repetição de teclas mais rápida", Reboot = true, Desc = "Ao segurar uma tecla, ela começa a repetir mais cedo e na velocidade máxima.",

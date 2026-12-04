@@ -69,6 +69,12 @@ public static class Clean
         catch { return new List<string>(); }
     }
 
+    static bool IsTempDir(string path)
+    {
+        string n = Path.GetFileName(path) ?? "";
+        return n.IndexOf("temp", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("tmp", StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
     public static List<CleanGroup> Build()
     {
         string L = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -138,10 +144,16 @@ public static class Clean
         var epic = new List<string> { L + @"\EpicGamesLauncher\Saved\Logs", L + @"\EpicGamesLauncher\Saved\Crashes" };
         epic.AddRange(Glob(L + @"\EpicGamesLauncher\Saved", "webcache*")); epic.AddRange(ue);
         var thumbs = Glob(L + @"\Microsoft\Windows\Explorer", "thumbcache_*.db").Concat(Glob(L + @"\Microsoft\Windows\Explorer", "iconcache_*.db")).ToList();
+        // A pasta TEMP do usuario so entra se for mesmo de temporarios: com TEMP apontada para a raiz de um disco
+        // ou para uma pasta comum, limpar apagaria arquivos da pessoa.
+        string tmp = Path.GetTempPath().TrimEnd('\\');
+        var temps = new List<string> { W + @"\Temp" };
+        if (IsTempDir(tmp)) temps.Insert(0, tmp);
+        else Doka.Log(Doka.F("A pasta TEMP aponta para {0}, que não parece ser de temporários: ela não será limpa.", tmp));
 
         return new List<CleanGroup> {
             new CleanGroup { Name = "Temporários do Windows", Default = true, Desc = "Pastas TEMP do usuário e do Windows. Arquivos em uso são pulados.",
-                Paths = { Path.GetTempPath().TrimEnd('\\'), W + @"\Temp" }, Exclude = new[] { "claude", "doka-build" } },
+                Paths = temps, Exclude = new[] { "claude", "doka-build" } },
             // Desligado por padrao: apagar faz os jogos recompilarem tudo e dar travadas nas primeiras partidas.
             new CleanGroup { Name = "Cache de shaders", Default = false, Desc = "DirectX, NVIDIA, AMD, Intel e Steam. Os jogos recriam sozinhos, mas as primeiras partidas travam enquanto isso. Ligue só se algum jogo estiver com gráfico bugado.", Paths = shaders },
             new CleanGroup { Name = "Steam", Default = true, Desc = "Cache web, logs, dumps e temporários. Não mexe em jogos, saves nem downloads em andamento.", Paths = steamPaths },
@@ -178,8 +190,9 @@ public static class Clean
             Doka.Status(Doka.T(dry ? "Analisando" : "Limpando") + ": " + Doka.T(g.Name));
             if (g.RecycleBin)
             {
-                if (!dry) SHEmptyRecycleBin(IntPtr.Zero, null, 0x7);      // sem confirmacao, sem barra de progresso, sem som
-                Doka.Log("  " + Doka.T(g.Name) + ": " + Doka.T(dry ? "será esvaziada" : "feito"));
+                int hr = dry ? 0 : SHEmptyRecycleBin(IntPtr.Zero, null, 0x7);      // sem confirmacao, sem barra de progresso, sem som
+                bool failed = hr < 0 && hr != unchecked((int)0x8000FFFF);          // E_UNEXPECTED = a Lixeira ja estava vazia
+                Doka.Log("  " + Doka.T(g.Name) + ": " + (failed ? Doka.F("não deu para esvaziar (código 0x{0:X8})", hr) : Doka.T(dry ? "será esvaziada" : "feito")));
                 continue;
             }
             var st = new CleanStats();
@@ -189,7 +202,7 @@ public static class Clean
                     try
                     {
                         var sc = new ServiceController(svc);
-                        if (sc.Status == ServiceControllerStatus.Running) { sc.Stop(); sc.WaitForStatus(ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(20)); stopped.Add(sc); }
+                        if (sc.Status == ServiceControllerStatus.Running) { sc.Stop(); stopped.Add(sc); sc.WaitForStatus(ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(20)); }      // entra na lista antes de esperar: se demorar, ainda e religado no fim
                     }
                     catch { }
             foreach (string p in g.Paths)
@@ -198,7 +211,7 @@ public static class Clean
                 if (Directory.Exists(p)) ClearDir(p, dry, st, g.Exclude);
                 else if (File.Exists(p)) RemoveFile(new FileInfo(p), dry, st);
             }
-            foreach (var sc in stopped) try { sc.Start(); } catch { }
+            foreach (var sc in stopped) try { sc.WaitForStatus(ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(20)); sc.Start(); } catch { Doka.Log("  " + Doka.F("Não deu para religar o serviço {0}; ele volta sozinho quando o Windows precisar.", sc.ServiceName)); }
             Doka.Log("  " + Doka.F("{0}: {1} em {2:N0} arquivos", Doka.T(g.Name), Doka.Size(st.Bytes), st.Files) + (st.Skipped > 0 ? "  " + Doka.F("({0} em uso, pulados)", st.Skipped) : ""));
             int idx = i; string txt = dry ? (st.Bytes == 0 ? Doka.T("vazio") : Doka.Size(st.Bytes)) : Doka.T("limpo");
             Doka.UI(() => onGroup(idx, txt));
