@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Management;
 using System.ServiceProcess;
@@ -23,10 +24,23 @@ public static class Tweaks
     // ── backup ──
     public static List<Dictionary<string, object>> BackupReg = new List<Dictionary<string, object>>();
     public static Dictionary<string, string> BackupDns = new Dictionary<string, string>();
+    public static string BackupNote;      // aviso para a atividade quando o backup.json estava ilegivel
     public static void LoadBackup()
     {
         var j = Doka.ReadJson(Doka.BackupFile);
-        if (j == null) return;
+        if (j == null)
+        {
+            // Existe mas nao deu para ler: guarda uma copia antes que o proximo tweak grave por cima e os originais se percam.
+            if (File.Exists(Doka.BackupFile))
+                try
+                {
+                    string copy = Doka.BackupFile + ".ilegivel-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
+                    File.Copy(Doka.BackupFile, copy);
+                    BackupNote = Doka.F("O backup dos tweaks (backup.json) não pôde ser lido. Uma cópia foi guardada em {0}.", copy);
+                }
+                catch { }
+            return;
+        }
         var reg = j.ContainsKey("Reg") ? j["Reg"] as ArrayList : null;
         if (reg != null) foreach (object o in reg) { var e = o as Dictionary<string, object>; if (e != null) BackupReg.Add(e); }
         var dns = j.ContainsKey("Dns") ? j["Dns"] as Dictionary<string, object> : null;

@@ -62,6 +62,7 @@ static partial class App
             Doka.LoadSettings();
             Tweaks.LoadBackup();
             Build();
+            if (Tweaks.BackupNote != null) Doka.Log(Tweaks.BackupNote);
             string st = Environment.GetEnvironmentVariable("DOKA_SELFTEST");
             if (st != null) File.WriteAllText(st, "native=exe csharp");
             string check = Environment.GetEnvironmentVariable("DOKA_LANGCHECK");      // teste: lista textos da janela que ficaram em portugues
