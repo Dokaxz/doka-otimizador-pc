@@ -189,15 +189,18 @@ public static class Tweaks
     {
         var cfgs = NetConfigs();
         if (cfgs.Count == 0) throw new Exception(Doka.T("nenhuma conexão de rede ativa encontrada"));
-        foreach (var c in cfgs)
+        try
         {
-            string id = Doka.Str(c["SettingID"]);
-            if (!BackupDns.ContainsKey(id))
-                using (var k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\" + id))
-                    BackupDns[id] = k == null ? "" : Doka.Str(k.GetValue("NameServer"));
-            SetDns(c, servers);
+            foreach (var c in cfgs)
+            {
+                string id = Doka.Str(c["SettingID"]);
+                if (!BackupDns.ContainsKey(id))
+                    using (var k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\" + id))
+                        BackupDns[id] = k == null ? "" : Doka.Str(k.GetValue("NameServer"));
+                SetDns(c, servers);
+            }
         }
-        SaveBackup();
+        finally { SaveBackup(); }      // mesmo se uma conexao recusar, o original das que ja mudaram fica salvo
         Doka.RunCmd("ipconfig.exe", "/flushdns");
     }
     // Devolve o DNS fixo que a conexao tinha; se era automatico (ou o backup so tem DNS do proprio Doka), volta para automatico.
@@ -206,7 +209,10 @@ public static class Tweaks
         foreach (var c in NetConfigs())
         {
             string id = Doka.Str(c["SettingID"]);
-            string saved; BackupDns.TryGetValue(id, out saved);
+            string saved;
+            // Conexao sem backup: o Doka nunca mexeu nela. So volta ao automatico se estiver com um DNS da lista do Doka;
+            // um DNS fixo que a pessoa configurou fica como esta.
+            if (!BackupDns.TryGetValue(id, out saved) && !DnsOf(c).All(x => KnownDns.Contains(x))) continue;
             var orig = (saved ?? "").Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
             bool mine = orig.All(x => KnownDns.Contains(x));
             SetDns(c, orig.Length > 0 && !mine ? orig : null);
