@@ -418,3 +418,4 @@ Sair ⇒ Exit
 Continuo aqui, perto do relógio. Dois cliques para abrir. ⇒ I'm still here, near the clock. Double-click to open.
 Espere a tarefa terminar para fechar. ⇒ Wait for the task to finish before closing.
 Não deu para salvar as preferências ⇒ Couldn't save preferences
+A pasta TEMP aponta para {0}, que não parece ser de temporários: ela não será limpa. ⇒ The TEMP folder points to {0}, which doesn't look like a temp folder: it won't be cleaned.

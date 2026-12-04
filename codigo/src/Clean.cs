@@ -69,6 +69,12 @@ public static class Clean
         catch { return new List<string>(); }
     }
 
+    static bool IsTempDir(string path)
+    {
+        string n = Path.GetFileName(path) ?? "";
+        return n.IndexOf("temp", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("tmp", StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
     public static List<CleanGroup> Build()
     {
         string L = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -138,10 +144,16 @@ public static class Clean
         var epic = new List<string> { L + @"\EpicGamesLauncher\Saved\Logs", L + @"\EpicGamesLauncher\Saved\Crashes" };
         epic.AddRange(Glob(L + @"\EpicGamesLauncher\Saved", "webcache*")); epic.AddRange(ue);
         var thumbs = Glob(L + @"\Microsoft\Windows\Explorer", "thumbcache_*.db").Concat(Glob(L + @"\Microsoft\Windows\Explorer", "iconcache_*.db")).ToList();
+        // A pasta TEMP do usuario so entra se for mesmo de temporarios: com TEMP apontada para a raiz de um disco
+        // ou para uma pasta comum, limpar apagaria arquivos da pessoa.
+        string tmp = Path.GetTempPath().TrimEnd('\\');
+        var temps = new List<string> { W + @"\Temp" };
+        if (IsTempDir(tmp)) temps.Insert(0, tmp);
+        else Doka.Log(Doka.F("A pasta TEMP aponta para {0}, que não parece ser de temporários: ela não será limpa.", tmp));
 
         return new List<CleanGroup> {
             new CleanGroup { Name = "Temporários do Windows", Default = true, Desc = "Pastas TEMP do usuário e do Windows. Arquivos em uso são pulados.",
-                Paths = { Path.GetTempPath().TrimEnd('\\'), W + @"\Temp" }, Exclude = new[] { "claude", "doka-build" } },
+                Paths = temps, Exclude = new[] { "claude", "doka-build" } },
             // Desligado por padrao: apagar faz os jogos recompilarem tudo e dar travadas nas primeiras partidas.
             new CleanGroup { Name = "Cache de shaders", Default = false, Desc = "DirectX, NVIDIA, AMD, Intel e Steam. Os jogos recriam sozinhos, mas as primeiras partidas travam enquanto isso. Ligue só se algum jogo estiver com gráfico bugado.", Paths = shaders },
             new CleanGroup { Name = "Steam", Default = true, Desc = "Cache web, logs, dumps e temporários. Não mexe em jogos, saves nem downloads em andamento.", Paths = steamPaths },
