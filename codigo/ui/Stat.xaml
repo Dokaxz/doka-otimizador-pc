@@ -12,15 +12,15 @@
       <Polygon x:Name="a" StrokeThickness="0">
         <Polygon.Fill>
           <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#40C8FF3D" Offset="0"/><GradientStop Color="#00C8FF3D" Offset="1"/>
+            <GradientStop Color="#403AA0FF" Offset="0"/><GradientStop Color="#003AA0FF" Offset="1"/>
           </LinearGradientBrush>
         </Polygon.Fill>
       </Polygon>
-      <Polyline x:Name="l" Stroke="#C8FF3D" StrokeThickness="1.4" StrokeLineJoin="Round"/>
-      <Ellipse x:Name="dot" Width="5" Height="5" Fill="#C8FF3D" Visibility="Collapsed"/>
+      <Polyline x:Name="l" Stroke="#3AA0FF" StrokeThickness="1.4" StrokeLineJoin="Round"/>
+      <Ellipse x:Name="dot" Width="5" Height="5" Fill="#3AA0FF" Visibility="Collapsed"/>
     </Canvas>
     <Border x:Name="bt" Grid.Column="1" Height="4" Margin="22,0,0,5" VerticalAlignment="Bottom" Background="#222222" CornerRadius="2" Visibility="Collapsed">
-      <Border x:Name="bf" Background="#C8FF3D" HorizontalAlignment="Left" Width="0" CornerRadius="2"/>
+      <Border x:Name="bf" Background="#3AA0FF" HorizontalAlignment="Left" Width="0" CornerRadius="2"/>
     </Border>
   </Grid>
 </Border>

@@ -207,7 +207,7 @@
           </StackPanel>
           <TextBox x:Name="LogBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="Transparent" BorderThickness="0"
                    Foreground="#BDBDBD" FontFamily="Consolas" FontSize="12.5" CaretBrush="Transparent" IsUndoEnabled="False" Margin="0,4,8,6"
-                   SelectionBrush="#C8FF3D" SelectionOpacity="0.3"/>
+                   SelectionBrush="#3AA0FF" SelectionOpacity="0.3"/>
         </DockPanel>
 
         <Border Grid.Row="4" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">

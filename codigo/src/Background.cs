@@ -78,9 +78,8 @@ static partial class App
     }
 
     // ── versao nova ──
-    // Procura a versao mais nova publicada no GitHub (Releases). Fica desligado enquanto UpdateRepo estiver vazio.
-    // Para ligar: publique o Doka.exe num repositorio do GitHub e ponha aqui "usuario/repositorio".
-    const string UpdateRepo = "";
+    // Procura a versao mais nova publicada no GitHub (Releases). Fica desligado se UpdateRepo estiver vazio.
+    const string UpdateRepo = "Dokaxz/doka-otimizador-pc";
     static Row UpdateRow;
     static Version AppVersion() { return typeof(App).Assembly.GetName().Version; }
     static void CheckUpdate(bool quiet)

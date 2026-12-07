@@ -1,11 +1,11 @@
 <SolidColorBrush x:Key="Surface" Color="#0B0B0B"/>
 <SolidColorBrush x:Key="Line" Color="#1E1E1E"/>
 <SolidColorBrush x:Key="Dim" Color="#8C8C8C"/>
-<!-- destaque: uma cor so, para o que esta ligado ou ao vivo (switches, menu, botao principal, graficos, Modo Jogo) -->
-<Color x:Key="AccentColor">#C8FF3D</Color>
-<SolidColorBrush x:Key="Accent" Color="#C8FF3D"/>
-<SolidColorBrush x:Key="AccentHover" Color="#B6F026"/>
-<SolidColorBrush x:Key="AccentPress" Color="#9FD614"/>
+<!-- destaque: azul, so para o que esta ligado ou ao vivo (switches, menu, botao principal, graficos, Modo Jogo). O resto e preto e branco. -->
+<Color x:Key="AccentColor">#3AA0FF</Color>
+<SolidColorBrush x:Key="Accent" Color="#3AA0FF"/>
+<SolidColorBrush x:Key="AccentHover" Color="#5DB3FF"/>
+<SolidColorBrush x:Key="AccentPress" Color="#2A8AE6"/>
 <SolidColorBrush x:Key="Warn" Color="#FF7A5C"/>
 
 <!-- anel de foco do teclado (o padrao do Windows e um pontilhado que some no preto) -->
@@ -147,7 +147,7 @@
           <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Accent}"/>
           <Trigger.EnterActions><BeginStoryboard><Storyboard>
             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="slide" Storyboard.TargetProperty="X"><SplineDoubleKeyFrame KeyTime="0:0:0.16" Value="18" KeySpline="0.23,1 0.32,1"/></DoubleAnimationUsingKeyFrames>
-            <ColorAnimationUsingKeyFrames Storyboard.TargetName="track" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"><SplineColorKeyFrame KeyTime="0:0:0.16" Value="#C8FF3D" KeySpline="0.23,1 0.32,1"/></ColorAnimationUsingKeyFrames>
+            <ColorAnimationUsingKeyFrames Storyboard.TargetName="track" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"><SplineColorKeyFrame KeyTime="0:0:0.16" Value="#3AA0FF" KeySpline="0.23,1 0.32,1"/></ColorAnimationUsingKeyFrames>
             <ColorAnimationUsingKeyFrames Storyboard.TargetName="thumb" Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)"><SplineColorKeyFrame KeyTime="0:0:0.16" Value="#000000" KeySpline="0.23,1 0.32,1"/></ColorAnimationUsingKeyFrames>
           </Storyboard></BeginStoryboard></Trigger.EnterActions>
           <Trigger.ExitActions><BeginStoryboard><Storyboard>

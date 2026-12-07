@@ -2,11 +2,11 @@
 # Rode depois de editar o codigo:  powershell -ExecutionPolicy Bypass -File codigo\build.ps1
 $src = $PSScriptRoot                                 # pasta codigo
 $out = Split-Path $src                               # raiz: onde ficam o Doka.exe e o Doka.zip
-$obj = Join-Path $env:TEMP 'doka-build'              # arquivos temporarios da compilacao (apagados no fim)
+$obj = Join-Path $env:TEMP 'doka-otimizador-build'   # arquivos temporarios da compilacao (apagados no fim; nome proprio para nao apagar o build do Doka Links)
 $fw  = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 $csc = "$fw\csc.exe"
 New-Item -ItemType Directory -Force -Path $obj | Out-Null
-# Icone: quadrado preto de cantos arredondados, borda cinza fina (para nao sumir na barra de tarefas escura) e D verde-limao.
+# Icone: quadrado preto de cantos arredondados, borda cinza fina (para nao sumir na barra de tarefas escura) e D branco.
 Add-Type -AssemblyName System.Drawing
 function New-IconImage([int]$size) {
     $bmp = New-Object Drawing.Bitmap($size, $size, [Drawing.Imaging.PixelFormat]::Format32bppArgb)
@@ -22,8 +22,8 @@ function New-IconImage([int]$size) {
     $g.DrawPath($pen, $path)
     $font = New-Object Drawing.Font('Bahnschrift', [single]($size * 0.62), [Drawing.FontStyle]::Bold, [Drawing.GraphicsUnit]::Pixel)
     $fmt = New-Object Drawing.StringFormat; $fmt.Alignment = 'Center'; $fmt.LineAlignment = 'Center'
-    $lime = New-Object Drawing.SolidBrush([Drawing.Color]::FromArgb(200, 255, 61))      # mesmo destaque da janela (#C8FF3D)
-    $g.DrawString('D', $font, $lime,(New-Object Drawing.RectangleF(0, [single]($size * 0.05), $size, $size)), $fmt)
+    $tinta = New-Object Drawing.SolidBrush([Drawing.Color]::White)      # mesmo destaque da janela (branco)
+    $g.DrawString('D', $font, $tinta,(New-Object Drawing.RectangleF(0, [single]($size * 0.05), $size, $size)), $fmt)
     $g.Dispose()
 
     # imagem no formato que o .ico espera: cabecalho DIB, pixels de baixo para cima e mascara vazia

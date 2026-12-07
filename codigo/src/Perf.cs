@@ -73,7 +73,7 @@ static partial class App
         if (st.Warned == on) return;
         st.Warned = on;
         st.Big.Foreground = on ? WarnBrush : Brushes.White;
-        var stroke = on ? WarnBrush : new SolidColorBrush(Color.FromRgb(0xC8, 0xFF, 0x3D));
+        var stroke = on ? WarnBrush : (Brush)W.FindResource("Accent");
         st.Line.Stroke = stroke; st.Dot.Fill = stroke; st.Fill.Background = stroke;
         var c = ((SolidColorBrush)stroke).Color;
         st.Area.Fill = new LinearGradientBrush(Color.FromArgb(0x40, c.R, c.G, c.B), Color.FromArgb(0, c.R, c.G, c.B), 90);
@@ -300,7 +300,7 @@ static partial class App
     {
         GameSwitch.IsChecked = game != null;
         // ligado: borda e titulo no destaque e um brilho suave por baixo do cartao
-        var accent = Color.FromRgb(0xC8, 0xFF, 0x3D);
+        var accent = (Color)W.FindResource("AccentColor");
         GameCard.BorderBrush = game != null ? new SolidColorBrush(accent) : new SolidColorBrush(Color.FromRgb(0x1E, 0x1E, 0x1E));
         GameCard.Effect = game != null ? new System.Windows.Media.Effects.DropShadowEffect { Color = accent, BlurRadius = 28, ShadowDepth = 4, Direction = 270, Opacity = 0.22 } : null;
         GameBig.Foreground = game != null ? new SolidColorBrush(accent) : Brushes.White;
